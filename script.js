@@ -891,3 +891,6 @@ reportGomb.addEventListener("click", () => {
   }
   console.log(reportok);
 })}
+
+//egér
+// const document.querySelector(".custom-cursor");

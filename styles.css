@@ -1547,6 +1547,18 @@ a {
         rgba(22, 119, 248, 0.25);
     transform: translateY(-0.125rem);
 }
+/* CUSTOM CURSOR */
+.custom-cursor{
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+}
+
+
 
 
 /* KATTINTÁS */
