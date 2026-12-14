@@ -1,4 +1,9 @@
-﻿﻿const FAVORITES_KEY = 'myFavorites';
+﻿﻿// import { createClient } from '@supabase/supabase-js'
+
+// // Create a single supabase client for interacting with your database
+// const supabase = createClient('https://exemygpjyniezlrfwjrg.supabase.co', 'sb_publishable_zdwaAT1qKl8K8TlxKQ8EqQ_ZNcnHwnY')
+
+const FAVORITES_KEY = 'myFavorites';
 const COOKIE_CHOICE_KEY = 'cookieElfogadas';
 const CART_STORAGE_KEY = 'cartItems';
 // TEMP ADMIN SIGN-IN START: remove this block and its two marked hooks when ready.
@@ -860,3 +865,37 @@ function signOut() {
 // TEMP ADMIN SIGN-IN END
 
 //feri 
+async function report() {
+    try {
+    const response = await fetch('./products.json');
+    if (!response.ok) throw new Error(`Unable to load products: ${response.status}`);
+    const products = await response.json();
+    products.forEach((product) => productCatalog.set(String(product.id), product));
+    const reports = products.filter((product) => favorites.has(String(product.id)));
+
+   if (reports.length === 0) {
+    emptyMessage.style.display = 'block';
+    return;
+   }
+   emptyMessage.style.display = 'none';
+
+  //  favoriteProducts.forEach((product) => {
+  //       const stockClass = getProductStockClass(product);
+  //         let reportAmount = escapeHtml(product.reportAmount);
+   }
+  
+  catch (error) {
+    console.log("error");
+  }
+
+const reportGomb = document.querySelector(".kep-report");
+let reportok = 0;
+reportGomb.addEventListener("click", () => {
+  if (confirm("Biztos fel szeretned jelteni ezt a terméket?")) {
+    reportok++;
+  }
+  console.log(reportok);
+})}
+
+//egér
+// const document.querySelector(".custom-cursor");

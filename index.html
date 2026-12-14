@@ -9,6 +9,10 @@
     <script src="./script.js" defer></script>
 </head>
 <body>
+    <!-- <div class="custom-cursor">
+    <div class="cheese">🧀</div>
+    <div class="mouse">🐭</div>
+    </div> -->
     <div class="main-container">
     <header>
         <nav class="navbar">
@@ -20,8 +24,9 @@
                         <div id="myNav" class="overlay">
                             <div class="overlay-content">
                                 <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+                                <div class="login-view">
                                 <header class="sign-in">Bejelentkezés</header>
-                                <label for="username" class="sign-in-req">Felhasználónév:</label>
+                                <label for="username" class="sign-in-req">Felhasználónév vagy email:</label>
                                     <input type="text" name="username" id="username" class="sign-in-input">
                                 <!-- <br> -->
                                 <label for="password" class="sign-in-req">Jelszó:</label>
@@ -30,6 +35,21 @@
                                 <button type="submit" class="sign-in-btn">Bejelentkezés</button>
                                 <p class="sign-up">Nincs még fiókod? <a href="" class="sign-up-a">Regisztrálj itt!</a></p>
                             </div>
+                            </div>
+                        </div>
+                        <div id="signup-view" style="display: none;">
+                            <header class="sign-in">Regisztráció</header>
+                            <label for="signup-username" class="sign-in-req">Felhasználónév:</label>
+                            <input type="text" id="signup-username" class="sign-in-input">
+                            <br>
+                            <label for="signup-email" class="sign-in-req">Email:</label>
+                            <input type="email" id="signup-email" class="sign-in-input">
+                            <br>
+                            <label for="signup-password" class="sign-in-req">Jelszó:</label>
+                            <input type="password" id="signup-password" class="sign-in-input">
+                            <br class="br">
+                            <button type="button" id="signup-btn" class="sign-in-btn">Regisztráció</button>
+                            <p class="sign-up">Van már fiókod? <a href="javascript:void(0)" onclick="toggleAuthMode('login')" class="sign-up-a">Jelentkezz be!</a></p>
                         </div>
                           <img src="./img/svg/fiok.svg" alt="" onclick="openNav()" id="fiok" title="Fiók">
                         <!-- Add more admin menu links inside this dropdown as needed. -->
@@ -195,5 +215,28 @@
         <a href="./minta.html" style="font-size: 2rem;">MINTA</a>
     </footer>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const supabaseClient = window.supabase.createClient(
+      'https://exemygpjyniezlrfwjrg.supabase.co/', 
+      'sb_publishable_zdwaAT1qKl8K8TlxKQ8EqQ_ZNcnHwnY'
+    )
+
+    async function testSignUp() {
+      const { data, error } = await supabaseClient.auth.signUp({
+        email: 'lolitsprofessional@gmail.com',
+        password: 'password123',
+        options: {
+          data: {
+            username: 'tesztuser'
+          }
+        }
+      })
+      console.log('Result:', { data, error })
+    }
+
+    testSignUp()
+  </script>
+
 </body>
 </html>
