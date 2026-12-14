@@ -1,4 +1,9 @@
-﻿﻿const FAVORITES_KEY = 'myFavorites';
+﻿﻿// import { createClient } from '@supabase/supabase-js'
+
+// // Create a single supabase client for interacting with your database
+// const supabase = createClient('https://exemygpjyniezlrfwjrg.supabase.co', 'sb_publishable_zdwaAT1qKl8K8TlxKQ8EqQ_ZNcnHwnY')
+
+const FAVORITES_KEY = 'myFavorites';
 const COOKIE_CHOICE_KEY = 'cookieElfogadas';
 const CART_STORAGE_KEY = 'cartItems';
 // TEMP ADMIN SIGN-IN START: remove this block and its two marked hooks when ready.

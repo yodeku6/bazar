@@ -1625,7 +1625,6 @@ a {
     .cookie{
         background-color: darkblue;
         height: auto;
-        max-height: 10rem;
         width: 94%;
         max-width: 70rem;
         color: white;
@@ -1734,8 +1733,9 @@ a {
     .no-fav {
         text-align: center;
         font-size: 2rem;
-        color: var(--hr);
+        color: var(--accent);
         display: none;
+        margin-top: 5rem;
     }
 
     .nev-megadas {
@@ -1949,7 +1949,7 @@ a {
     left: 9px;
     right: 9px;
     width: auto;
-    background: var(--card);
+    background: var(--card-hover);
 }
 
 .fill {

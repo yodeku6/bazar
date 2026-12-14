@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <title>Supabase All-in-One Teszt</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 30px auto; padding: 20px; }
+    input, select, textarea, button { display: block; width: 100%; margin: 6px 0 12px; padding: 10px; box-sizing: border-box; }
+    .card { border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+    .checkbox-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .checkbox-row input { width: auto; margin: 0; }
+    .product-item { border-bottom: 1px solid #eee; padding: 10px 0; }
+    .product-item img { max-width: 120px; border-radius: 6px; display: block; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. LOGGED OUT VIEW -->
+  <div id="auth-box">
+    <div class="card">
+      <h3>Regisztráció</h3>
+      <input type="text" id="reg-user" placeholder="Felhasználónév">
+      <input type="email" id="reg-email" placeholder="Email">
+      <input type="password" id="reg-pass" placeholder="Jelszó (min 6 karakter)">
+      <button id="reg-btn">Regisztráció</button>
+    </div>
+
+    <div class="card">
+      <h3>Bejelentkezés</h3>
+      <input type="text" id="log-id" placeholder="Felhasználónév vagy Email">
+      <input type="password" id="log-pass" placeholder="Jelszó">
+      <button id="log-btn">Belépés</button>
+    </div>
+  </div>
+
+  <!-- 2. LOGGED IN VIEW (Profile + Upload Form) -->
+  <div id="user-box" style="display: none;">
+    <div class="card">
+      <h3>Bejelentkezve: <span id="show-user"></span></h3>
+      <p>Bizalom: <strong id="show-bizalom"></strong> | Feltöltött termékek: <strong id="show-termekek"></strong></p>
+      <button id="logout-btn">Kijelentkezés</button>
+    </div>
+
+    <div class="card">
+      <h3>Új termék feltöltése</h3>
+      <form id="upload-form">
+        <input type="text" id="prod-name" placeholder="Termék neve *" required>
+        <input type="number" id="prod-ar" placeholder="Ár (Ft) *" min="0" required>
+        <select id="prod-bolt" required>
+          <option value="Lidl">Lidl</option>
+          <option value="Aldi">Aldi</option>
+          <option value="Tesco">Tesco</option>
+          <option value="Spar">Spar</option>
+          <option value="Penny">Penny</option>
+          <option value="Auchan">Auchan</option>
+        </select>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="prod-kg">
+          <label for="prod-kg">Kilós ár (/kg)</label>
+        </div>
+
+        <input type="number" id="prod-ertekeles" step="0.1" min="1" max="5" placeholder="Értékelés (1-5, opcionális)">
+        <textarea id="prod-leiras" rows="2" placeholder="Leírás (opcionális)"></textarea>
+        <input type="file" id="prod-img" accept="image/*">
+        <button type="submit" id="submit-btn">Feltöltés</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. LIVE PRODUCT FEED (Visible to everyone) -->
+  <div class="card">
+    <h3>Feltöltött termékek</h3>
+    <div id="products-list">Betöltés...</div>
+  </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const supabaseClient = window.supabase.createClient(
+    'https://exemygpjyniezlrfwjrg.supabase.co', 
+    'sb_publishable_zdwaAT1qKl8K8TlxKQ8EqQ_ZNcnHwnY'
+  )
+
+  let currentUser = null
+  let isAdmin = false
+
+  // SIGN UP
+  document.getElementById('reg-btn').onclick = async () => {
+    const username = document.getElementById('reg-user').value.trim()
+    const email = document.getElementById('reg-email').value.trim()
+    const password = document.getElementById('reg-pass').value
+
+    const { error } = await supabaseClient.auth.signUp({
+      email, password, options: { data: { username } }
+    })
+    if (error) alert('Hiba: ' + error.message)
+    else alert('Sikeres regisztráció!')
+  }
+
+  // LOG IN
+  document.getElementById('log-btn').onclick = async () => {
+    const id = document.getElementById('log-id').value.trim()
+    const password = document.getElementById('log-pass').value
+    let email = id
+
+    if (!id.includes('@')) {
+      const { data, error } = await supabaseClient
+        .from('profiles')
+        .select('email')
+        .ilike('username', id)
+        .single()
+      if (error || !data) return alert('Nincs ilyen felhasználónév!')
+      email = data.email
+    }
+
+    const { error } = await supabaseClient.auth.signInWithPassword({ email, password })
+    if (error) alert('Hibás belépési adatok!')
+  }
+
+  // LOG OUT
+  document.getElementById('logout-btn').onclick = () => supabaseClient.auth.signOut()
+
+  // REFRESH PROFILE STATS
+  async function loadProfile() {
+    if (!currentUser) return
+    const { data: profile } = await supabaseClient
+      .from('profiles')
+      .select('*')
+      .eq('id', currentUser.id)
+      .single()
+
+    if (profile) {
+      isAdmin = (profile.role === 'admin')
+      document.getElementById('show-user').textContent = 
+        profile.username + (isAdmin ? ' 🛡️ (ADMIN)' : '')
+      document.getElementById('show-bizalom').textContent = profile.bizalom
+      document.getElementById('show-termekek').textContent = profile.termekekfeltoltve
+    }
+  }
+
+  // LOAD ALL PRODUCTS & COMMENTS
+  async function loadProducts() {
+    const { data: products, error } = await supabaseClient
+        .from('products')
+        .select('*, profiles(username, bizalom), comments(id, content, rating, created_at, user_id, profiles(username))')
+        .order('created_at', { ascending: false })
+
+
+    const listEl = document.getElementById('products-list')
+    if (error) return listEl.textContent = 'Hiba: ' + error.message
+    if (!products.length) return listEl.textContent = 'Még nincs feltöltött termék.'
+
+    listEl.innerHTML = products.map(p => {
+      const canManage = currentUser && (currentUser.id === p.user_id || isAdmin)
+
+      // Build comments list for this product
+      const commentsHtml = (p.comments || [])
+  .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))
+  .map(c => {
+    const canDeleteComment = currentUser && (currentUser.id === c.user_id || isAdmin)
+    const ratingBadge = c.rating ? ` <span style="color:#e69500;">(⭐ ${c.rating}/5)</span>` : ''
+    return `
+      <div style="margin-left: 12px; font-size: 0.9em; border-left: 2px solid #ccc; padding-left: 8px; margin-top: 6px;">
+        <strong>@${c.profiles?.username || 'ismeretlen'}:</strong> ${c.content}${ratingBadge}
+        ${canDeleteComment ? `<a href="javascript:void(0)" onclick="deleteComment(${c.id})" style="color:red; margin-left:6px; text-decoration:none;">[x]</a>` : ''}
+      </div>
+    `
+  }).join('')
+
+const commentFormHtml = currentUser ? `
+  <div style="display:flex; gap:6px; margin-top:8px;">
+    <input type="text" id="comment-input-${p.id}" placeholder="Írj hozzászólást..." style="margin:0; padding:6px; flex:1;">
+    <select id="comment-rating-${p.id}" style="width:auto; margin:0; padding:6px;">
+      <option value="">Nincs ⭐</option>
+      <option value="5">⭐ 5</option>
+      <option value="4">⭐ 4</option>
+      <option value="3">⭐ 3</option>
+      <option value="2">⭐ 2</option>
+      <option value="1">⭐ 1</option>
+    </select>
+    <button type="button" onclick="addComment(${p.id})" style="width:auto; margin:0; padding:6px 12px;">Küldés</button>
+  </div>
+` : ''
+
+
+      return `
+        <div class="product-item">
+          <strong>${p.name}</strong> (${p.bolt}) — <strong>${p.ar} Ft${p.kg ? '/kg' : ''}</strong>
+          <br><small>Feltöltötte: @${p.profiles?.username || 'ismeretlen'} | Értékelés: ${p.ertekeles ?? 'Nincs'}</small>
+          ${p.leiras ? `<p>${p.leiras}</p>` : ''}
+          ${p.img ? `<img src="${p.img}" alt="${p.name}">` : ''}
+          ${canManage ? `<button type="button" onclick="deleteProduct(${p.id})" style="background:#ff4d4d;color:white;border:none;margin-top:8px;">Termék törlése</button>` : ''}
+          
+          <div style="margin-top: 10px;">
+            ${commentsHtml}
+            ${commentFormHtml}
+          </div>
+        </div>
+      `
+    }).join('')
+  }
+
+  // POST COMMENT
+  async function addComment(productId) {
+  if (!currentUser) return alert('Jelentkezz be a kommenteléshez!')
+  const input = document.getElementById(`comment-input-${productId}`)
+  const ratingSelect = document.getElementById(`comment-rating-${productId}`)
+  
+  const content = input.value.trim()
+  if (!content) return
+
+  const ratingVal = ratingSelect.value !== '' ? parseFloat(ratingSelect.value) : null
+
+  const { error } = await supabaseClient
+    .from('comments')
+    .insert([{ 
+      product_id: productId, 
+      user_id: currentUser.id, 
+      content,
+      rating: ratingVal
+    }])
+
+  if (error) alert('Hiba: ' + error.message)
+  else await loadProducts()
+}
+
+
+  // DELETE COMMENT
+  async function deleteComment(commentId) {
+    if (!confirm('Biztosan törlöd ezt a hozzászólást?')) return
+
+    const { error } = await supabaseClient
+      .from('comments')
+      .delete()
+      .eq('id', commentId)
+
+    if (error) alert('Hiba: ' + error.message)
+    else await loadProducts()
+  }
+
+  // UPLOAD PRODUCT
+  document.getElementById('upload-form').addEventListener('submit', async (e) => {
+    e.preventDefault()
+    if (!currentUser) return
+
+    const btn = document.getElementById('submit-btn')
+    btn.disabled = true
+    btn.textContent = 'Feltöltés...'
+
+    const arVal = parseInt(document.getElementById('prod-ar').value, 10)
+    if (isNaN(arVal) || arVal < 0) {
+      btn.disabled = false
+      btn.textContent = 'Feltöltés'
+      return alert('Az ár nem lehet negatív!')
+    }
+
+    try {
+      let imageUrl = null
+      const fileInput = document.getElementById('prod-img')
+
+      if (fileInput.files.length > 0) {
+        const file = fileInput.files[0]
+        const fileName = `${currentUser.id}_${Date.now()}.${file.name.split('.').pop()}`
+        const { error: upErr } = await supabaseClient.storage.from('img').upload(fileName, file)
+        if (upErr) throw upErr
+        imageUrl = supabaseClient.storage.from('img').getPublicUrl(fileName).data.publicUrl
+      }
+
+      const leirasVal = document.getElementById('prod-leiras').value.trim()
+      const ertekelesVal = document.getElementById('prod-ertekeles').value
+
+      const { error } = await supabaseClient.from('products').insert([{
+        user_id: currentUser.id,
+        name: document.getElementById('prod-name').value.trim(),
+        ar: arVal,
+        bolt: document.getElementById('prod-bolt').value,
+        kg: document.getElementById('prod-kg').checked,
+        leiras: leirasVal !== '' ? leirasVal : null,
+        ertekeles: ertekelesVal !== '' ? parseFloat(ertekelesVal) : null,
+        img: imageUrl
+      }])
+
+      if (error) throw error
+
+      alert('Termék feltöltve!')
+      document.getElementById('upload-form').reset()
+      await loadProfile()
+      await loadProducts()
+    } catch (err) {
+      alert('Hiba: ' + err.message)
+    } finally {
+      btn.disabled = false
+      btn.textContent = 'Feltöltés'
+    }
+  })
+
+  // DELETE PRODUCT
+  async function deleteProduct(productId) {
+    if (!confirm('Biztosan törlöd ezt a terméket?')) return
+
+    const { error } = await supabaseClient
+      .from('products')
+      .delete()
+      .eq('id', productId)
+
+    if (error) alert('Hiba: ' + error.message)
+    else await loadProducts()
+  }
+
+  // AUTH STATE LISTENER
+  supabaseClient.auth.onAuthStateChange(async (event, session) => {
+    currentUser = session?.user || null
+    document.getElementById('auth-box').style.display = currentUser ? 'none' : 'block'
+    document.getElementById('user-box').style.display = currentUser ? 'block' : 'none'
+    
+    if (currentUser) {
+      await loadProfile()
+    } else {
+      isAdmin = false
+    }
+    await loadProducts()
+  })
+
+</script>
+</body>
+</html>
