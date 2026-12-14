@@ -10,6 +10,7 @@
     --surface: #dadada;
     --text: #171717;
     --secondary-text: #393939;
+    --white-text: rgb(224, 224, 225);
     --stock: #55C878;
     --stock-border: #337848;
     --stock-color: #173a22;
@@ -27,14 +28,15 @@
     --register: #000000ca;
     --forgor: #ab4949ca;
     --sign-in-btn: 	#2c82ec;
-    --sign-in-btn-hover: #0756B8;
+    --sign-in-btn-hover: #4e88d0;
     --star-hover: rgba(255, 204, 0, 0.5);
     --star: rgb(255, 204, 0);
     --new: rgb(59, 255, 59);
     --error: #df0000;
-    --secondary: #073B83;
+    --secondary: #1d5fbb;
     --menu-text: #e8f7fb;
     --warning-blur: 2rem;
+    --hover: linear-gradient(rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.2));
 }
 
 * {
@@ -194,6 +196,7 @@ a {
     box-sizing: border-box;
     scrollbar-width: thin;
     scrollbar-color: var(--accent) var(--navbar);
+    position: relative;
 }
 
 .ajanlottak::-webkit-scrollbar{
@@ -295,6 +298,21 @@ a {
     display: flex;
     /* flex-direction: column; */
     align-items: center; 
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
+.ajanlottak::after {
+    content: "";
+    position: sticky;
+    display: block;
+    bottom: 0;
+    height: 2rem;
+    margin-top: -2rem;
+    pointer-events: none;
+    z-index: 2;
+    background: linear-gradient(to bottom, transparent, var(--navbar));
 }
 
 .ajanlottak-h2 {
@@ -859,7 +877,7 @@ a {
 
 .helyszin {
     display: flex;
-    background-color: var(--accent);
+    /* background-color: var(--accent); */
     width: 30rem;
     height: 5rem;
     font-size: 2rem;
@@ -871,7 +889,7 @@ a {
 
 .raktar {
     margin-left: auto;
-    background-color: var(--accent);
+    /* background-color: var(--accent); */
     /* color: white; */
     display: flex;
     align-items: center;
@@ -915,13 +933,15 @@ a {
 .hibas-adatok {
     margin-left: auto;
     text-decoration: underline;
+    text-decoration-color: var(--white-text) !important;
+    color: var(--white-text) !important;
 }
 
 .termek-leiras {
     padding: 1rem;
     height: 15rem;
     text-align: justify;
-    background-color: var(--card);
+    background-color: var(--bg-color);
     font-weight: 500;
     outline: none;
     border: none;
@@ -936,14 +956,21 @@ a {
 
 } */
 
+.helyszin-raktar, .ar-ertekeles {
+    background-color: var(--secondary);
+    color: var(--white-text);
+}
+
 .ar-ertekeles {
     display: flex;
     width: 100%;
+    /* background-color: var(--accent); */
+    color: var(--white-text);
 }
 
 .ertekeles {
     display: flex;
-    background-color: var(--navbar);
+    /* background-color: var(--navbar); */
     width: 30rem;
     height: 5rem;
     font-size: 2rem;
@@ -952,6 +979,7 @@ a {
     /* color: white; */
     align-items: center;
     font-weight: 500;
+    white-space: nowrap;
 }
 
 .ertekeles input {
@@ -1006,10 +1034,6 @@ a {
     width: 100%;
 }
 
-.hibas-adatok {
-    margin-left: auto;
-}
-
 .komment-szekcio {
     width: 100%;
     max-width: 60rem;
@@ -1035,7 +1059,7 @@ a {
     scrollbar-color: var(--accent) var(--navbar);
     align-items: center;
     flex-wrap: nowrap;
-    padding: 0 0.5rem 0.5rem;
+    padding: 0.5rem 0.5rem 0.5rem;
 }
 
 .kommentek-container::-webkit-scrollbar{
@@ -1059,7 +1083,7 @@ a {
 .komment {
     flex: 0 0 16rem;
     display: flex;
-    margin: 1rem;
+    margin: 0 0.5rem;
     /* height: 75%; */
     /* width: 15rem; */
     /* background-color: gray; */
@@ -1069,6 +1093,12 @@ a {
     /* width: 15rem; */
     background-color: var(--card);
     border-radius: 1rem;
+    /* transition: 0.05s ease-in-out; */
+}
+
+.komment:hover {
+    height: 6.75rem;
+    background-image: var(--hover);
 }
 
 .komment-pfp {
@@ -1149,6 +1179,10 @@ a {
     font-size: 1rem;
     line-height: 1.15;
     white-space: normal;
+}
+
+.kommentek-container .komment-iras {
+    align-self: center;
 }
 
 .komment-iras svg {
@@ -1476,6 +1510,7 @@ a {
     justify-content: center;
     align-items: center;
     padding: 1.5rem 1rem 1.5rem !important;
+    margin-bottom: 2rem;
     }
 
     .sign-in-input:focus {
@@ -1826,7 +1861,11 @@ a {
         font-weight: 500;
         text-align: center;
         border: 0.15rem var(--accent) dashed;
-        transition: background-color 0.15s ease, border-color 0.15s ease;
+        transition: 0.15s ease-in-out, 0.5s cubic-bezier(0,.04,.19,.9) transform;
+    }
+
+    .img-upload svg {
+        transition: 0.5s cubic-bezier(0,.04,.19,.9);
     }
 
     .img-upload:hover {
@@ -1846,6 +1885,11 @@ a {
     .termek-kep.drag-over .img-upload {
         border-color: #007bff;
         background-color: #e6f2ff;
+        /* transform: translateY(-2rem); */
+    }
+
+    .termek-kep.drag-over .img-upload svg {
+        transform: translateY(-2rem);
     }
 
     .preview-img {
