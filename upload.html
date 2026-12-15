@@ -1,49 +1,114 @@
 <!DOCTYPE html>
 <html lang="hu">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Termék feltöltés</title>
-        <link rel="stylesheet" href="styles.css">
-        <link rel="icon" href="./img/test.png" type="image/x-icon">
-        <script src="./script.js" defer></script>
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bazár</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="./img/test.png" type="image/x-icon">
+    <script src="./script.js" defer></script>
+</head>
 <body>
+    <!-- <div class="custom-cursor">
+    <div class="cheese">🧀</div>
+    <div class="mouse">🐭</div>
+    </div> -->
     <div class="main-container">
-        <header>
-            <nav class="navbar">
-                <ul class="nav-menu">
-                    <li><a href="./index.html">Főoldal</a></li>
-                    <li><a href="./favorites.html">Kedvencek</a></li>
-                    <li class="nav-account">
-                        <div class="overlay-container">
-                            <div id="myNav" class="overlay">
-                                <div class="overlay-content">
-                                    <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
-                                    <p class="sign-in">Bejelentkezés</p>
-                                    <label for="username" class="sign-in-req">Felhasználónév:</label>
-                                        <input type="text" name="username" id="username" class="sign-in-input">
-                                    <br>
-                                    <label for="password" class="sign-in-req">Jelszó:</label>
-                                        <input type="password" name="password" id="password" class="sign-in-input">
-                                    <button type="submit" class="sign-in-btn">Bejelentkezés</button>
-                                </div>
-                              </div>
-                              <img src="./img/svg/fiok.svg" alt="" onclick="openNav()" id="fiok" title="Fiók">
+    <header>
+        <nav class="navbar">
+            <ul class="nav-menu">
+                <li><a href="./index.html">Főoldal</a></li>
+                <li><a href="./favorites.html">Kedvencek</a></li>
+                <li class="nav-account">
+                    <div class="overlay-container">
+                        <div id="myNav" class="overlay">
+                            <div class="overlay-content">
+                                <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+                                <div class="login-view">
+                                <header class="sign-in">Bejelentkezés</header>
+                                <label for="username" class="sign-in-req">Felhasználónév vagy email:</label>
+                                    <input type="text" name="username" id="username" class="sign-in-input">
+                                <!-- <br> -->
+                                <label for="password" class="sign-in-req">Jelszó:</label>
+                                    <input type="password" name="password" id="password" class="sign-in-input">
+                                    <!-- <br class="br"> -->
+                                <button type="submit" class="sign-in-btn">Bejelentkezés</button>
+                                <p class="sign-up">Nincs még fiókod? <a href="" class="sign-up-a">Regisztrálj itt!</a></p>
                             </div>
-                    </li>
-                    <div class="vert-divider"></div>
-                    <li><a href="https://www.google.com/"><img src="./img/svg/lista.svg" alt="Lista" class="nav-list-icon" title="Lista megtekintése"></a></li>
-                </ul>
-                <a href="./index.html">
-                    <h1 class="alternating-text" title="Ugrás a főoldalra">
-                        <span>B</span><span>A</span><span>Z</span><span>Á</span><span>R</span>
-                    </h1>
-                </a>
-                
-            </nav>
-        <!-- <hr class="divider"> -->
-        </header>
+                            </div>
+                        </div>
+                        <div id="signup-view" style="display: none;">
+                            <header class="sign-in">Regisztráció</header>
+                            <label for="signup-username" class="sign-in-req">Felhasználónév:</label>
+                            <input type="text" id="signup-username" class="sign-in-input">
+                            <br>
+                            <label for="signup-email" class="sign-in-req">Email:</label>
+                            <input type="email" id="signup-email" class="sign-in-input">
+                            <br>
+                            <label for="signup-password" class="sign-in-req">Jelszó:</label>
+                            <input type="password" id="signup-password" class="sign-in-input">
+                            <br class="br">
+                            <button type="button" id="signup-btn" class="sign-in-btn">Regisztráció</button>
+                            <p class="sign-up">Van már fiókod? <a href="javascript:void(0)" onclick="toggleAuthMode('login')" class="sign-up-a">Jelentkezz be!</a></p>
+                        </div>
+                          <img src="./img/svg/fiok.svg" alt="" onclick="openNav()" id="fiok" title="Fiók">
+                        <!-- Add more admin menu links inside this dropdown as needed. -->
+                        <div id="accountDropdown" class="user-dropdown" role="menu" hidden>
+                            <p class="user-dropdown-title">@username</p>
+                            <span class="trust-badge">🏅 BIZALOM</span>
+                            <button type="button" role="menuitem" onclick="alert('Settings coming soon.')">Fiók Beállítások</button>
+                            <a role="menuitem" href="./upload.html">Termék feltöltés</a>
+                            <hr class="dropdown-hr">
+                            <button type="button" role="menuitem" onclick="signOut()" class="sign-out">Kijelentkezés</button>
+                        </div>
+                    </div>
+                </li>
+                <div class="vert-divider"></div>
+                <li id="lista-icon">
+                    <a href="#kosar" aria-label="Lista megnyitása">
+                        <img src="./img/svg/lista.svg" alt="Lista" class="nav-list-icon" title="Bevásárlólista megtekintése">
+                    </a>
+                    <span class="cart-item-count" aria-live="polite">0</span>
+                </li>
+            </ul>
+            <a href="./index.html">
+                <h1 class="alternating-text" title="Ugrás a főoldalra">
+                    <span>B</span><span>A</span><span>Z</span><span>Á</span><span>R</span>
+                </h1>
+            </a>
+            
+        </nav>
+    <!-- <hr class="divider"> -->
+    </header>
+    <main>
+        <div class="kosar-backdrop" aria-hidden="true"></div>
+        <aside class="kosar" id="kosar" role="dialog" aria-modal="true" aria-label="Bevásárlólista" aria-hidden="true">
+            <div class="kosar-fejlec">
+                <h2>Bevásárlólista</h2>
+                <button type="button" id="kosar-bezaras" aria-label="Bevásárlólista bezárása">&times;</button>
+            </div>
+
+            <div class="tartalom" aria-live="polite"></div>
+
+            <div class="kosar-alj">
+                <div class="kosar-osszesen">
+                    <span>Összesen:</span>
+                    <strong class="osszeg">0 Ft</strong>
+                </div>
+                <!-- <button type="button" class="vevo-gomb">Vásárlás</button> -->
+            </div>
+        </aside>
+        <div class="cookie">
+            <img src="./img/cookie.png" alt="süti" class="cookie-pic">
+            <p class="cookie-cim">SÜTIK ELFOGADÁSA?</p> <br>
+            <p class="cookie-comment">
+                A weboldalunk sütiket használ a felhasználói fiókok kezeléséhez, a kiválasztott termékek listájának mentéséhez, valamint a személyre szabott ajánlatok megjelenítéséhez. A sütik elfogadásával biztosíthatja a teljes körű működést.
+            </p>
+            <div class="cookie-btn">
+            <button class="cookie-igen" id="elfogadas">ÖSSZES ELFOGADÁSA</button>
+            <button class="cookie-nem" id="elutasitas">Összes elutasítása</button>
+            </div>
+        </div>
     <div class="termek-container">
         <div class="termek-kep" title="Kattints, vagy húzz ide képet a feltöltéséhez" id="kep-feltoltes">
             <label for="feltoltes" class="img-upload" >
@@ -60,14 +125,14 @@
             </div>
         <div class="termek">
             <div class="termek-nev">
-                <input type="search" class="nev-megadas" placeholder="Név megadása" title="Add meg a termék nevét" required>
+                <input type="search" class="nev-megadas" placeholder="Név megadása*" title="Add meg a termék nevét" required>
             </div>
             <hr class="termek-hr">
             <div class="termek-infok">
                 <div class="helyszin-raktar">
                     <div class="helyszin">
                         <select name="" id="" required class="bolt-select" title="Bolt választása">
-                            <option value="" hidden>Bolt kiválasztása</option>
+                            <option value="" disabled selected>Bolt kiválasztása*</option>
                             <option value="">bolt</option>
                             <option value="">bol 2t</option>
                         </select>
@@ -98,7 +163,7 @@
                     
                     <div class="ar">
                         <div class="feltoltes-adatok">
-                            <p>Termék ára:</p>
+                            <p>Termék ára:*</p>
                             <input type="number" name="" id="" required title="Add meg a termék árát" class="ar-feltoltes" max="10" maxlength="2" required> Ft
                             <label for="kgAr" title="Ha a termék súly alapú">
                                 <input type="checkbox" name="kgAr" id="kgAr">per kg?
@@ -136,7 +201,8 @@
                     </div>
                 </div>
             </div> -->
-            <p class="upload-warning">A termék feltöltésekor mentjük a képet és a termékadatokat. Ezt követően a termék ellenőrzés alá kerül, majd a jóváhagyás után a termék adatlapja és a profilod is láthatóvá válik az oldalon. Felhívjuk figyelmed, hogy a BAZÁR kizárólag a platformot biztosítja, így a termékekért felelősséget nem vállal.</p>
+            <p class="upload-warning bold margin-0">A *-gal jelölt mezők kitöltése kötelező.</p>
+            <p class="upload-warning">A termék feltöltésekor mentjük a képet és a termékadatokat. Ezt követően a termék ellenőrzés alá kerül, majd a jóváhagyás után a termék adatlapja és a profilod is láthatóvá válik az oldalon. Felhívjuk figyelmed, hogy a BAZÁR kizárólag a platformot biztosítja, így a termékekért felelősséget nem vállal. </p>
             <div class="btn-container">
                 <div class="listaba-container">
                     Termék feltöltése

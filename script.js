@@ -96,6 +96,9 @@ function openNav() {
 
   const overlay = document.getElementById('myNav');
   if (overlay) overlay.style.display = 'block';
+
+  const usernameInput = signInOverlay?.querySelector('#username');
+  usernameInput?.focus();
 }
 
 function closeNav() {

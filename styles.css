@@ -6,7 +6,7 @@
     --accent: #073B83;
     --dark-accent: #000000;
     --card: #FFFFFF;
-    --card-hover: rgb(208, 203, 208);
+    --card-hover: rgb(224, 224, 224);
     --surface: #dadada;
     --text: #171717;
     --secondary-text: #393939;
@@ -159,6 +159,10 @@ a {
 
 .margin-0 {
     margin: 0;
+}
+
+.bold {
+    font-weight: bold;
 }
 
 .main-container {
@@ -1093,12 +1097,13 @@ a {
     /* width: 15rem; */
     background-color: var(--card);
     border-radius: 1rem;
-    /* transition: 0.05s ease-in-out; */
+    transition: 0.05s ease-in-out;
 }
 
 .komment:hover {
     height: 6.75rem;
-    background-image: var(--hover);
+    /* background-image: var(--hover); */
+    box-shadow: 0 0 1rem 0 rgba(0, 0, 0, 0.5);
 }
 
 .komment-pfp {
@@ -1208,7 +1213,7 @@ a {
     /* margin-left: auto;
     margin-right: auto; */
     height: 6rem;
-    background-color: var(--secondary-accent);
+    background-color: var(--secondary);
     color: white;
     text-align: center;
     font-size: 3.5rem;
@@ -1221,7 +1226,7 @@ a {
 }
 
 .listaba-container:hover {
-    background-color: var(--dark-accent);
+    background-color: var(--secondary-accent);
 }
 
 .btn-container {
@@ -1409,7 +1414,7 @@ a {
     /* margin: 0 2rem 0; */
     display: flex;
     flex-direction: column;
-    align-items: center;
+    /* align-items: center; */
     justify-content: center;
   }
 
@@ -1459,14 +1464,13 @@ a {
       margin-bottom: 3rem;
       font-weight: bold;
       display: flex;
-      justify-content: left;
+      justify-content: center;
       align-items: center;
-
     }
 
     .sign-in-btn {
         width: 70%;
-        height: 3rem;
+        height: 3.5rem;
         /* overflow: none; */
         /* bottom: 0; */
         font-size: 2rem;
@@ -1481,6 +1485,9 @@ a {
         gap: 0.75rem;
         color: var(--text);
         padding: 2rem;
+        align-self: center;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .sign-in-btn:hover {
@@ -1789,12 +1796,18 @@ a {
         color: var(--bg-color);
         cursor: pointer;
         transition: 0.1s;
-
     }
-
+    
     .bolt-select:focus-visible {
         border: none;
         outline: none;
+    }
+    
+    .bolt-select option {
+        font-size: 1.5rem;
+        color: var(--text);
+        cursor: pointer;
+        transition: 0.1s;
     }
 
     .raktar-upload-container label {
@@ -1809,7 +1822,8 @@ a {
     }
 
     .raktar-upload-container label:hover {
-        transform: translateY(-0.15rem);
+        /* transform: translateY(-0.15rem); */
+        text-decoration: underline;
     }
 
     .raktar-upload-container input:focus-visible {
@@ -1858,7 +1872,7 @@ a {
         max-width: 60rem;
         margin-left: auto;
         margin-right: auto;
-        margin-bottom: 2rem;
+        /* margin-bottom: 2rem; */
     }
 
     .img-upload {
@@ -2084,7 +2098,7 @@ a {
 }
 
 .kartya .warning button:hover {
-    background-color: var(--secondary);
+    background-color: var(--card-hover);
 }
 
 .kartya.is-revealed .warning {
