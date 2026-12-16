@@ -1260,8 +1260,17 @@ a {
     font-size: 2rem;
 }
 .username {
-    font-size: 1.5rem;
-    margin: 0;
+    width: 100%;
+    height: 4.0625rem;
+    border: 0.125rem solid #1677F8;
+    background-color: #FFFFFF;
+    color: #0B2F6B;
+    font-size: 1.375rem;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
 }
 
 .username input {
@@ -1272,7 +1281,6 @@ a {
     width: 100%;
     height: 4.0625rem;
     border: 0.125rem solid #1677F8;
-    border-radius: 1.375rem;
     background-color: #FFFFFF;
     color: #0B2F6B;
     font-size: 1.375rem;
@@ -1301,15 +1309,18 @@ a {
     
 }
 .btn-regisztracio {
-    background-color: var(--register);
-    color: white;
+    background-color: var(--secondary);
     border: none;
-    border-radius: 0.3rem;
-    font-size: 1.5rem;
+    font-size: 2rem;
     padding: 0.5rem 1rem;
     cursor: pointer;
     margin-top: 1rem;
-    width: 13rem;
+    width: 100%;
+    transition:all 0.2s ease;
+}
+
+.btn-regisztracio:hover{
+    background-color: var(--sign-in-btn);
 }
 
 .dropdown_profile{
