@@ -44,6 +44,7 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'DM Sans', sans-serif;
+    /* cursor: none !important; */
 }
 
 @font-face {
@@ -1600,18 +1601,41 @@ a {
         rgba(22, 119, 248, 0.25);
     transform: translateY(-0.125rem);
 }
-/* CUSTOM CURSOR */
+/* EGERENTYŰ */
 .custom-cursor{
     position: fixed;
     top: 0;
     left: 0;
     pointer-events: none;
-    z-index: 99999;
+    z-index: 9999999999999999;
     transform: translate(-50%, -50%);
     font-size: 30px;
 }
+.custom-cursor svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.15s ease,
+                transform 0.15s ease;
+}
+
+.mouse-cursor {
+    opacity: 0;
+    transform: scale(0.5);
+}
 
 
+/* EGERENTYŰ-váltás */
+.custom-cursor.hovering .cheese-cursor {
+    opacity: 0;
+    transform: scale(0.5);
+}
+
+.custom-cursor.hovering .mouse-cursor {
+    opacity: 1;
+    transform: scale(1);
+}
 
 
 /* KATTINTÁS */
@@ -1993,6 +2017,10 @@ a {
         color: var(--accent);
     }
     
+ 
+
+
+
     /*------------------------------------------------------------------ */
     .ertekelesek-container .slider,
     .ertekelesek-container .slider div {

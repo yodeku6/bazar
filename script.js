@@ -901,4 +901,25 @@ reportGomb.addEventListener("click", () => {
 })}
 
 //egér
-// const document.querySelector(".custom-cursor");
+const cursor = document.querySelector(".custom-cursor");
+
+
+document.addEventListener("mousemove", function(e) {
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+});
+
+
+document.addEventListener("mouseover", function(e) {
+
+    const clickable = e.target.closest(
+        "a, button, input, select, textarea, [role='button']"
+    );
+
+    if (clickable) {
+        cursor.classList.add("hovering");
+    } else {
+        cursor.classList.remove("hovering");
+    }
+
+});
