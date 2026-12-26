@@ -94,11 +94,39 @@ function openNav() {
     return;
   }
 
+  toggleAuthMode('login');
   const overlay = document.getElementById('myNav');
   if (overlay) overlay.style.display = 'block';
 
-  const usernameInput = signInOverlay?.querySelector('#username');
+  const usernameInput = overlay?.querySelector('#username');
   usernameInput?.focus();
+}
+
+function toggleAuthMode(mode) {
+  const loginView = document.getElementById('login-view');
+  const signupView = document.getElementById('signup-view');
+  if (!loginView || !signupView) return;
+
+  const isRegister = mode === 'register';
+  loginView.style.display = isRegister ? 'none' : 'block';
+  signupView.style.display = isRegister ? 'block' : 'none';
+
+  const firstInput = isRegister
+    ? document.getElementById('signup-username')
+    : document.getElementById('username');
+  firstInput?.focus();
+}
+
+function initializeAuthLinks() {
+  document.getElementById('show-register')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    toggleAuthMode('register');
+  });
+
+  document.getElementById('show-login')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    toggleAuthMode('login');
+  });
 }
 
 function closeNav() {
@@ -144,6 +172,7 @@ document.addEventListener('click', (event) => {
 
 document.addEventListener('DOMContentLoaded', () => {
   closeNav();
+  initializeAuthLinks();
   initializeRatingRange();
   initializeCookieNotice();
   initializeFavoriteStars();
@@ -864,6 +893,7 @@ function signOut() {
     accountImage.title = 'Fiók';
   }
   closeNav();
+  window.location.replace('./index.html');
 }
 // TEMP ADMIN SIGN-IN END
 
